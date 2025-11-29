@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VigilAI Settings</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f5f5f5;
+      color: #333;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    header {
+      background: white;
+      padding: 24px;
+      border-radius: 8px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      font-size: 28px;
+      color: #1976d2;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: #666;
+      font-size: 14px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .tab {
+      padding: 12px 24px;
+      background: white;
+      border: none;
+      border-radius: 8px 8px 0 0;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      color: #666;
+      transition: all 0.2s;
+    }
+
+    .tab.active {
+      background: #1976d2;
+      color: white;
+    }
+
+    .tab-content {
+      display: none;
+      background: white;
+      padding: 24px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .section {
+      margin-bottom: 32px;
+    }
+
+    .section:last-child {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      font-size: 20px;
+      margin-bottom: 16px;
+      color: #333;
+    }
+
+    .toggle-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      background: #f9f9f9;
+      border-radius: 6px;
+      margin-bottom: 16px;
+    }
+
+    .toggle {
+      position: relative;
+      width: 48px;
+      height: 24px;
+    }
+
+    .toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: 0.3s;
+      border-radius: 24px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: 0.3s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: #4caf50;
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(24px);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 16px;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    th {
+      background: #f5f5f5;
+      font-weight: 600;
+      color: #555;
+    }
+
+    select {
+      padding: 6px 12px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+
+    .btn-primary {
+      background: #1976d2;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #1565c0;
+    }
+
+    .btn-danger {
+      background: #d32f2f;
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background: #c62828;
+    }
+
+    .btn-secondary {
+      background: #f5f5f5;
+      color: #333;
+      border: 1px solid #ddd;
+    }
+
+    .btn-secondary:hover {
+      background: #e0e0e0;
+    }
+
+    .btn-small {
+      padding: 6px 12px;
+      font-size: 12px;
+    }
+
+    .log-entry {
+      padding: 12px;
+      background: #f9f9f9;
+      border-left: 4px solid #1976d2;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+
+    .log-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: #666;
+    }
+
+    .log-details {
+      font-size: 14px;
+      color: #333;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 500;
+      margin-right: 4px;
+    }
+
+    .badge-block {
+      background: #ffebee;
+      color: #c62828;
+    }
+
+    .badge-warn {
+      background: #fff3e0;
+      color: #ef6c00;
+    }
+
+    .badge-mask {
+      background: #e3f2fd;
+      color: #1565c0;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px;
+      color: #999;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+      color: #555;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .success-message {
+      padding: 12px;
+      background: #e8f5e9;
+      color: #2e7d32;
+      border-radius: 4px;
+      margin-bottom: 16px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <h1>🛡️ VigilAI Settings</h1>
+          <p class="subtitle">Configure PII detection rules and view activity logs</p>
+        </div>
+        <button class="btn-danger" id="logout-btn">Logout</button>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="policies">User Policies</button>
+      <button class="tab" data-tab="ai">AI Detection</button>
+    </div>
+
+    <!-- User Policies Tab -->
+    <div class="tab-content active" id="policies-tab">
+      <div class="section">
+        <h2>Current User Policies</h2>
+        <p style="color: #666; font-size: 14px; margin-bottom: 16px;">Policies are synced from server every 15 minutes</p>
+        
+        <table>
+          <thead>
+            <tr>
+              <th>PII Type</th>
+              <th>Policy</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="policies-tbody">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+        
+        <div class="action-buttons">
+          <button class="btn-primary" id="refresh-policies">Refresh Policies</button>
+        </div>
+      </div>
+    </div>
+
+
+
+    <!-- AI Detection Tab -->
+    <div class="tab-content" id="ai-tab">
+      <div class="section">
+        <h2>AI-Powered Detection</h2>
+        <div class="success-message" id="ai-success">Settings saved successfully!</div>
+
+        <div class="toggle-group">
+          <label class="toggle">
+            <input type="checkbox" id="ner-enabled">
+            <span class="slider"></span>
+          </label>
+          <div>
+            <strong>Enable AI NER Detection</strong>
+            <p style="font-size: 12px; color: #666; margin-top: 4px;">
+              Uses Transformers.js to detect entities (names, locations, etc.) entirely offline
+            </p>
+          </div>
+        </div>
+
+        <h2>Entity Action Mapping</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Entity Type</th>
+              <th>Description</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>B-PER / I-PER</td>
+              <td>Person Names</td>
+              <td>
+                <select id="action-per">
+                  <option value="block">Block</option>
+                  <option value="warn" selected>Warn</option>
+                  <option value="mask">Mask</option>
+                  <option value="allow">Allow</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td>B-LOC / I-LOC</td>
+              <td>Locations</td>
+              <td>
+                <select id="action-loc">
+                  <option value="block">Block</option>
+                  <option value="warn" selected>Warn</option>
+                  <option value="mask">Mask</option>
+                  <option value="allow">Allow</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td>B-ORG / I-ORG</td>
+              <td>Organizations</td>
+              <td>
+                <select id="action-org">
+                  <option value="block">Block</option>
+                  <option value="warn">Warn</option>
+                  <option value="mask">Mask</option>
+                  <option value="allow" selected>Allow</option>
+                </select>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="action-buttons">
+          <button class="btn-primary" id="save-ai">Save AI Settings</button>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
